@@ -33,7 +33,7 @@ function pokaz(i) {
   const [b, s, t] = bir.children;
   if (i < 0) { if (!telefon.matches) { bir.classList.add('off'); return; } b.textContent = 'Листай вниз'; s.textContent = 'Дом оживёт снизу вверх'; t.textContent = 'Каждая точка расскажет про свой документ.'; return; }
   const u = uz[i]; b.textContent = u.n; s.textContent = u.d; t.textContent = u.t;
-  if (telefon.matches) { bir.removeAttribute('style'); bir.classList.remove('off'); if (!tiho) bir.animate([{ opacity: .2, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' }); return; }
+  if (telefon.matches) { bir.removeAttribute('style'); bir.classList.remove('off'); if (!tiho) bir.animate([{ transform: 'translateY(10px)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' }); return; }
   const x = u.x / 1296 * G.W, y = u.y / 1944 * G.H, w = bir.offsetWidth, h = bir.offsetHeight;
   bir.style.left = clamp(x - w / 2, -8, G.W - w + 8) + 'px';
   bir.style.top = (y + R + 14 + h < G.H + 20 ? y + R + 14 : y - R - 14 - h) + 'px';
