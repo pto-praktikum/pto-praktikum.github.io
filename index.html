@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Документы для инженера ПТО. Анна Тагирова</title>
+<meta name="description" content="Шаблоны, чек-листы и короткий урок на каждый день для инженера ПТО. Смотри без регистрации.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2f6b99">
+<meta property="og:title" content="Документы для инженера ПТО">
+<meta property="og:description" content="Шаблоны, чек-листы и урок на каждый день. Без регистрации.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pto-praktikum.github.io/">
+<meta property="og:image" content="https://pto-praktikum.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/montserrat-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+<a class="skip" href="#dokumenty">К документам</a>
+
+<header class="top" id="top">
+  <a class="logo" href="#nachalo"><img src="img/kaska.webp" alt="" width="34" height="24"><span>Анна Тагирова</span></a>
+  <nav aria-label="Разделы"><a href="#dokumenty">Документы</a><a href="#urok">Урок дня</a><a href="#kurs">Курс</a><a href="#voprosy">Вопросы</a></nav>
+  <a class="btn small" data-tg="Здравствуйте, Анна! Пишу с сайта." href="#voprosy">Написать</a>
+</header>
+
+<main>
+<section class="hero" id="nachalo">
+  <div class="hero-in">
+    <div class="hero-t">
+      <h1>Документы<br>для инженера ПТО</h1>
+      <p>Шаблоны, чек-листы и короткий урок на каждый день. Смотри прямо здесь, без регистрации.</p>
+      <div class="row"><a class="btn" href="#dokumenty">К документам</a><a class="btn line" href="#urok">Урок на сегодня</a></div>
+    </div>
+    <div class="scena" id="scena">
+      <div class="dom" id="dom" role="group" aria-label="Чертёж дома в разрезе. Нажми на узел и узнай, какой документ на него оформляют">
+        <img class="dom-line" src="img/dom-line.webp" srcset="img/dom-line-m.webp 720w, img/dom-line.webp 1100w" sizes="(max-width:800px) 60vw, 600px" alt="" width="1296" height="1944">
+        <div class="okno" id="glaz"><div class="nutro" id="nutro">
+          <img src="img/dom.webp" srcset="img/dom-m.webp 648w, img/dom-s.webp 864w, img/dom.webp 1296w" sizes="(max-width:800px) 60vw, 600px" alt="Дом в разрезе: вентиляция, отопление, щит, лестница, насос" width="1296" height="1944">
+          <i class="tok" style="--x:1055;--y:150;--l:533"></i><i class="tok lev" style="--x:372;--y:683;--l:683"></i><i class="tok vverh" style="--x:838;--y:790;--l:500"></i><i class="tok vverh" style="--x:826;--y:1350;--l:390"></i>
+          <i class="vozduh" style="--x:325"></i><i class="vozduh" style="--x:597"></i><i class="vozduh" style="--x:843"></i>
+          <i class="svet"></i><i class="manometr"><b></b></i>
+        </div></div>
+        <div class="lupa" id="lupa" aria-hidden="true"></div>
+        <div class="luch" id="luch" aria-hidden="true"></div>
+        <div id="uzly"></div>
+        <div class="bir" id="bir" aria-hidden="true"><b></b><span></span><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="docs" id="dokumenty">
+  <div class="wrap">
+    <div class="head"><h2>Документы</h2>
+      <div class="tabs" id="tabs" role="group" aria-label="Показать"><button aria-pressed="true" data-f="all">Все</button><button aria-pressed="false" data-f="free">Скачать сразу</button><button aria-pressed="false" data-f="ask">По запросу</button><button aria-pressed="false" data-f="video">Видео</button><i></i></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="doroga" aria-hidden="true"><div class="mikser" id="mikser"><img src="img/mikser.webp" alt="" width="1100" height="485" loading="lazy" decoding="async"><i style="left:24.28%"></i><i style="left:38.73%"></i><i style="left:83.32%"></i></div></div>
+</section>
+
+<section class="urok" id="urok">
+  <div class="wrap urok-in">
+    <div class="ur-t">
+      <h2>Урок на каждый день</h2>
+      <p class="lead">Один термин, один вопрос, две минуты. Ответил верно, и кран ставит в дом новую часть. Завтра откроется следующая.</p>
+      <ol class="dni" id="dni"></ol>
+      <article class="list" id="list"></article>
+    </div>
+    <div class="ploshadka" id="ploshadka" aria-hidden="true">
+      <img class="kran" src="img/kran.webp" alt="" width="993" height="1276" loading="lazy" decoding="async">
+      <div class="stroy" id="stroy"><img class="kontur" src="img/dom-line.webp" alt="" loading="lazy" width="1296" height="1944"></div>
+      <div class="telezhka" id="telezhka"><i></i><u></u><img src="img/kryuk.webp" alt="" width="300" height="528" loading="lazy" decoding="async"></div>
+      <div class="pechat" id="pechat">Дом сдан</div>
+      <div class="zemlya"></div>
+    </div>
+  </div>
+</section>
+
+<section class="kurs" id="kurs">
+  <div class="wrap">
+    <div class="kurs-top">
+      <div>
+        <h2>Курс «Инженер ПТО с нуля»</h2>
+        <p class="lead">В каждом уроке вебинар на два часа, потом практика и консультация в чате. На учебном проекте собираешь свою папку документов.</p>
+        <div class="row"><a class="btn red" data-tg="Здравствуйте, Анна! Расскажите, пожалуйста, про курс «Инженер ПТО с нуля»." href="#voprosy">Спросить про курс</a><button class="btn dark" data-open="programma">Смотреть программу</button></div>
+      </div>
+      <button class="kino" data-video="kurs" aria-label="Смотреть видео о курсе, 30 секунд"><img src="img/kurs-poster.webp" alt="Кадр из видео о курсе" width="540" height="960" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>30 секунд о курсе</span></button>
+    </div>
+    <h3>Что разбираем</h3>
+    <div class="temy" id="temy"></div>
+    <h3>Что останется у тебя</h3>
+    <dl class="itog" id="itog"></dl>
+  </div>
+</section>
+
+<section class="vop" id="voprosy">
+  <div class="wrap vop-in">
+    <div class="anna" id="anna"><img src="img/anna.webp" alt="Рисунок: Анна в каске и красной куртке, с папкой документов" width="720" height="1117" loading="lazy" decoding="async"><i class="veki" id="veki"></i></div>
+    <div>
+      <h2>Вопросы</h2>
+      <div id="faq"></div>
+      <div class="svyaz"><a class="btn red" data-tg="Здравствуйте, Анна! Пишу с сайта." href="#">Написать Анне</a><a class="btn dark" id="chat" href="#">Чат практикума</a><a class="btn dark" id="insta" href="#">Instagram</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot"><p>Анна Тагирова, инженер ПТО, автор курса «Инженер ПТО с нуля»</p><p class="avtor" id="avtor" hidden></p><a href="#nachalo">Наверх</a></div>
+</footer>
+
+<dialog id="okno" aria-labelledby="okT"><div class="ok-h"><b id="okT"></b><button id="okX" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ok-b" id="okB" tabindex="0"></div><div class="ok-f" id="okF"></div></dialog>
+<script src="data.js?v=11"></script><script src="programma.js?v=11"></script><script src="app.js?v=11"></script>
+</body>
+</html>
