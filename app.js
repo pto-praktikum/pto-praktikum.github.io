@@ -11,7 +11,7 @@ if (S.avtor) { const a = document.createElement('a'); a.textContent = S.avtor.im
 
 /* ---------- Дом: лупа на компьютере, лазерный уровень на телефоне ---------- */
 const dom = $('#dom'), scena = $('#scena'), glaz = $('#glaz'), nutro = $('#nutro'), lupa = $('#lupa'), luch = $('#luch'), bir = $('#bir'), uz = window.UZLY;
-const telefon = matchMedia('(max-width:800px)'), R = 118;
+const telefon = matchMedia('(max-width:800px),(max-width:960px) and (max-height:500px)'), R = 118;
 const G = { W: 1, H: 1, top: 0, put: 1, tp: 82 };   // размеры дома и его место на странице
 const L = { x: 0, y: 0, tx: 0, ty: 0, k: 1, on: 0, vis: true, mouse: false, tap: 0, next: 0, t: 0, kl: '' };
 let teper = -2;
@@ -34,16 +34,19 @@ function pokaz(i) {
   if (i < 0) { if (!telefon.matches) { bir.classList.add('off'); return; } b.textContent = 'Листай вниз'; s.textContent = 'Дом оживёт снизу вверх'; t.textContent = 'Каждая точка расскажет про свой документ.'; return; }
   const u = uz[i]; b.textContent = u.n; s.textContent = u.d; t.textContent = u.t;
   if (telefon.matches) { bir.removeAttribute('style'); bir.classList.remove('off'); if (!tiho) bir.animate([{ transform: 'translateY(10px)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' }); return; }
-  const x = u.x / 1296 * G.W, y = u.y / 1944 * G.H, w = bir.offsetWidth, h = bir.offsetHeight;
+  mesto(); bir.classList.remove('off');
+}
+function mesto() {
+  if (telefon.matches || teper < 0) return;
+  const u = uz[teper], x = u.x / 1296 * G.W, y = u.y / 1944 * G.H, w = bir.offsetWidth, h = bir.offsetHeight, niz = Math.min(G.H + 20, innerHeight + scrollY - G.top - 8);
   bir.style.left = clamp(x - w / 2, -8, G.W - w + 8) + 'px';
-  bir.style.top = (y + R + 14 + h < G.H + 20 ? y + R + 14 : y - R - 14 - h) + 'px';
-  bir.classList.remove('off');
+  bir.style.top = (y + R + 14 + h < niz ? y + R + 14 : y - R - 14 - h) + 'px';
 }
 function razmer() {
   const w = dom.clientWidth, h = dom.clientHeight; if (!w) return;
   const kx = w / G.W, ky = h / G.H; L.x *= kx; L.tx *= kx; L.y *= ky; L.ty *= ky;
-  G.W = w; G.H = h; G.tp = parseFloat(getComputedStyle(dom).top) || 82; G.top = scena.getBoundingClientRect().top + scrollY; G.put = innerWidth <= 800 ? scena.clientHeight - 122 - h : 1;
-  dom.style.setProperty('--u', w / 1296 + 'px'); L.kl = '';
+  G.W = w; G.H = h; G.tp = parseFloat(getComputedStyle(dom).top) || 82; G.top = scena.getBoundingClientRect().top + scrollY; G.put = telefon.matches ? scena.clientHeight - parseFloat(getComputedStyle(scena).paddingBottom) - h : 1;
+  dom.style.setProperty('--u', w / 1296 + 'px'); L.kl = ''; mesto();
 }
 const blizh = (x, y) => uz.reduce((m, u, i) => { const d = Math.hypot(u.x / 1296 * G.W - x, u.y / 1944 * G.H - y); return d < m[1] ? [i, d] : m; }, [-1, 1e9]);
 dom.addEventListener('pointermove', e => {
@@ -91,7 +94,7 @@ const grid = $('#grid');
 grid.innerHTML = window.DOKUMENTY.map(d => `<article class="card poyav ${d.status}" data-s="${d.status}">
   <button class="stol" data-open="${d.id}" aria-label="Открыть: ${d.name}"><span class="metka">${metka(d)}</span>${d.pages > 2 ? `<span class="sheet c"><img src="${mini(d, 3)}" alt="" loading="lazy" decoding="async"></span>` : '<span class="sheet c"></span>'}${d.pages > 1 ? `<span class="sheet b"><img src="${mini(d, 2)}" alt="" loading="lazy" decoding="async"></span>` : '<span class="sheet b"></span>'}<span class="sheet a">${d.cover ? `<img src="${d.cover}" alt="" loading="lazy" decoding="async">` : listok[d.paper]}</span></button>
   <div class="telo"><h3>${d.name}</h3><p>${d.text}</p><small>${d.kind}</small><div class="row">${deistvie(d)}<button class="btn dark" data-open="${d.id}">Посмотреть</button></div></div></article>`).join('') +
- `<article class="card poyav" data-s="video"><button class="stol vid" data-video="aosr" aria-label="Смотреть видео про АОСР"><img src="img/aosr-poster.webp" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="telo"><h3>Как заполнять АОСР: видео из урока</h3><p>Титул, подписанты, ссылка на приказ и подсказка, которая уже есть в самом акте.</p><small>Видео, 1 минута</small><div class="row"><button class="btn red" data-video="aosr">Смотреть</button></div></div></article>`;
+ `<article class="card poyav" data-s="video"><button class="stol vid" data-video="aosr" aria-label="Смотреть видео про АОСР"><img src="img/aosr-poster.webp?v=2" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="telo"><h3>Как заполнять АОСР: видео из урока</h3><p>Титул, подписанты, ссылка на приказ и подсказка, которая уже есть в самом акте.</p><small>Видео, 1 минута</small><div class="row"><button class="btn red" data-video="aosr">Смотреть</button></div></div></article>`;
 const tabs = $('#tabs');
 const podvin = () => { const b = $('[aria-pressed=true]', tabs); tabs.style.setProperty('--l', b.offsetLeft + 'px'); tabs.style.setProperty('--w', b.offsetWidth + 'px'); };
 tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return;
@@ -103,23 +106,24 @@ document.fonts.ready.then(podvin); addEventListener('resize', podvin);
 /* ---------- Окно просмотра ---------- */
 const okno = $('#okno'), okB = $('#okB'), okF = $('#okF');
 const video = { kurs: 'Курс «Инженер ПТО с нуля»', aosr: 'Как заполнять АОСР' };
-function otkroy(zag, telo, niz, v) { $('#okT').textContent = zag; okB.innerHTML = telo; okF.innerHTML = niz; okB.classList.toggle('v', !!v); document.body.style.overflow = 'hidden'; okno.showModal(); okB.scrollTop = 0; }
+function otkroy(zag, telo, niz, v) { $('#okT').textContent = zag; okB.innerHTML = telo; okF.innerHTML = niz; okB.classList.toggle('v', !!v); document.body.style.overflow = 'hidden'; if (!okno.open) okno.showModal(); okB.scrollTop = 0; }
 document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]'), v = e.target.closest('[data-video]');
   if (o) { const id = '#' + o.dataset.open; if (location.hash === id) poHash(); else location.hash = id; }
-  if (v) { const k = v.dataset.video; otkroy(video[k], `<video src="video/${k}.mp4" poster="img/${k}-poster.webp" controls autoplay playsinline></video>`, '', 1); }
+  if (v) { const id = '#video-' + v.dataset.video; if (location.hash === id) poHash(); else location.hash = id; }
 });
 function dok(d) {
     const st = d.pages ? Array.from({ length: d.pages }, (_, i) => `<img src="${str(d, i + 1)}" alt="Страница ${i + 1}" width="900" height="1272" ${i > 1 ? 'loading="lazy" decoding="async"' : ''}>`).join('') : `<div class="sheet bol">${listok[d.paper]}</div>`;
     otkroy(d.name, st + (d.status === 'free' ? '' : `<div class="dalee">${d.total ? `Это первые страницы. Всего в документе ${d.total}.` : 'Так выглядит начало файла.'}</div>`), deistvie(d) + `<button class="btn dark" data-link="${d.id}">Ссылка на документ</button>`);
 }
 $('#okX').onclick = () => okno.close();
-const poHash = () => { const d = window.DOKUMENTY.find(x => '#' + x.id === decodeURIComponent(location.hash)); if (d && !okno.open) dok(d); else if (!d && okno.open) okno.close(); };
+const poHash = () => { const h = location.hash, d = window.DOKUMENTY.find(x => '#' + x.id === h), k = Object.keys(video).find(x => '#video-' + x === h);
+  if (d) dok(d); else if (k) otkroy(video[k], `<video src="video/${k}.mp4" poster="img/${k}-poster.webp?v=2" controls autoplay playsinline></video>`, '', 1); else if (okno.open) okno.close(); };
 addEventListener('hashchange', poHash);
 okF.onclick = async e => { const b = e.target.closest('[data-link]'); if (!b) return; const u = location.href.split('#')[0] + '#' + b.dataset.link; try { await navigator.clipboard.writeText(u); b.textContent = 'Скопировано'; setTimeout(() => b.textContent = 'Ссылка на документ', 1800); } catch { prompt('Ссылка на документ', u); } };
 let mimo = false; okno.onpointerdown = e => mimo = e.target === okno;
 okno.onclick = e => { if (mimo && e.target === okno) okno.close(); };
-okno.onclose = () => { okB.innerHTML = ''; document.body.style.overflow = ''; if (location.hash && window.DOKUMENTY.some(d => '#' + d.id === location.hash)) history.replaceState(null, '', location.pathname + location.search); };
+okno.onclose = () => { okB.innerHTML = ''; document.body.style.overflow = ''; if (/^#video-/.test(location.hash) || window.DOKUMENTY.some(d => '#' + d.id === location.hash)) history.replaceState(null, '', location.pathname + location.search); };
 
 poHash();
 
@@ -128,7 +132,7 @@ poHash();
    Новый урок открывается на следующий календарный день после предыдущего. */
 const U = window.UROKI, KL = 'pto-uroki-1';
 const den = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const chitay = () => { let p = {}; try { p = JSON.parse(localStorage.getItem(KL)) || {}; } catch {} return { n: clamp(p.n | 0, 0, U.length), on: typeof p.on === 'string' ? p.on : '' }; };
+const chitay = () => { let p = {}; try { p = JSON.parse(localStorage.getItem(KL)) || {}; } catch {} return { n: clamp(p.n | 0, 0, U.length), on: typeof p.on === 'string' ? p.on : '', nap: p.nap ? 1 : 0 }; };
 let P = chitay();
 const zapis = () => { try { localStorage.setItem(KL, JSON.stringify(P)); } catch {} };
 const mozhno = () => P.n < U.length && P.on !== den();
@@ -154,7 +158,7 @@ async function postavit(i) {
   await hod(900, p => { kryuk.t = niz + (T0 - niz) * p; stav(); });
   if (P.n >= U.length) $('#pechat').classList.add('on');
 }
-const ostalos = () => { const n = new Date(), z = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1), m = Math.ceil((z - n) / 60000); return m >= 60 ? `${Math.floor(m / 60)} ч ${m % 60} мин` : `${m} мин`; };
+const ostalos = () => { const n = new Date(), z = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1), m = Math.ceil((z - n) / 60000); return m >= 60 ? `${Math.floor(m / 60)}\u00a0ч\u00a0${m % 60}\u00a0мин` : `${m}\u00a0мин`; };
 function dni() {
   $('#dni').innerHTML = U.map((u, i) => { const est = i < P.n, seg = i === P.n && mozhno();
     return `<li>${est || seg ? `<button class="${est ? 'est' : 'seg'}" data-d="${i}" ${i === vid ? 'aria-current="true"' : ''} aria-label="День ${i + 1}: ${u.term}">${i + 1}</button>` : `<span aria-label="День ${i + 1}, ещё закрыт">${i + 1}</span>`}</li>`; }).join('');
@@ -163,23 +167,24 @@ function urok() {
   const u = U[vid], est = vid < P.n, posl = vid === P.n - 1;
   $('#list').innerHTML = `<h3 tabindex="-1">${u.term}</h3><p class="nm">${u.name}</p><p class="tx">${u.text}</p><p class="q">${u.q}</p><div class="otv">${u.a.map((t, i) => `<button data-o="${i}" ${est ? 'disabled' : ''} class="${est && i === u.ok ? 'da' : ''}">${t}</button>`).join('')}</div><p class="net-t" id="net" role="status"></p>` +
     (est ? `<p class="itogo" id="itogo" tabindex="-1">${P.n >= U.length ? 'Дом сдан. Все термины пройдены, можно повторить любой день.' : !posl ? `Уже на месте: ${u.part.toLowerCase()}.` : mozhno() ? `Готово: ${u.part.toLowerCase()}. Следующий урок открыт.` : `Готово: ${u.part.toLowerCase()}. Следующий урок через <span id="cherez">${ostalos()}</span>.`}</p>` : '') +
-    (est && posl && P.n < U.length && !mozhno() ? `<a class="btn dark napomni" href="${kalendar()}" target="_blank" rel="noopener">Напоминать каждый день</a>` : '') +
+    (est && posl && P.n < U.length && !mozhno() ? `<a class="${P.nap ? 'demo nap2' : 'btn dark napomni'}" data-nap href="${kalendar()}" ${/^http/.test(kalendar()) ? 'target="_blank" rel="noopener"' : ''}>${P.nap ? 'Поставить напоминание ещё раз' : 'Напоминать каждый день'}</a>` : '') +
     (P.n >= U.length && posl ? `<a class="btn red napomni" href="#kurs">Дальше: курс «Инженер ПТО с нуля»</a>` : '') +
     (S.demo && est && posl ? `<button class="demo" id="demo">${P.n >= U.length ? 'Демо: начать сначала' : 'Демо: показать следующий день'}</button>` : '');
 }
 let bylo; const kalendar = () => { const d = new Date(Date.now() + 864e5), z = n => String(n).padStart(2, '0'), dn = `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}`, sk = U.length - P.n, url = location.href.split('#')[0] + '#urok', t = 'Урок по ПТО: 2 минуты';
-  if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) { const f = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PTO//Urok//RU', 'BEGIN:VEVENT', `UID:pto-${dn}@pto-praktikum`, `DTSTAMP:${dn}T000000Z`, `DTSTART:${dn}T100000`, 'DURATION:PT5M', `RRULE:FREQ=DAILY;COUNT=${sk}`, `SUMMARY:${t}`, `URL:${url}`, `DESCRIPTION:${url}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${t}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'); return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(f); }
+  if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) return 'files/urok-kazhdyj-den.ics';
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t)}&dates=${dn}T100000/${dn}T100500&recur=${encodeURIComponent(`RRULE:FREQ=DAILY;COUNT=${sk}`)}&details=${encodeURIComponent(url)}`; };
 const vse = () => { bylo = mozhno(); dni(); urok(); }; vse();
 const pereriv = p => { P = p; $$('.kus', stroy).forEach(k => k.remove()); for (let i = 0; i < P.n; i++) stroy.append(kusok(i)); $('#pechat').classList.toggle('on', P.n >= U.length); vid = mozhno() ? P.n : Math.max(0, P.n - 1); vse(); };
 addEventListener('storage', e => { if (e.key === KL && !zanyat) pereriv(chitay()); });
 $('#dni').onclick = e => { const b = e.target.closest('button'); if (b) { vid = +b.dataset.d; vse(); $(`#dni [data-d="${vid}"]`).focus({ preventScroll: true }); } };
 $('#list').onclick = async e => {
+  if (e.target.closest('[data-nap]')) { P.nap = 1; zapis(); return; }
   if (e.target.id === 'demo') { e.target.textContent = zanyat ? 'Кран ставит деталь…' : e.target.textContent; await idet; if (P.n >= U.length) { P = { n: 0, on: '' }; $$('.kus', stroy).forEach(k => k.remove()); $('#pechat').classList.remove('on'); } else P.on = ''; zapis(); vid = Math.min(P.n, U.length - 1); vse(); $('#list h3').focus({ preventScroll: true }); if ($('#list').getBoundingClientRect().top < 80) $('#dni').scrollIntoView({ block: 'start', behavior: tiho ? 'auto' : 'smooth' }); return; }
   const b = e.target.closest('[data-o]'); if (zanyat || !b || b.disabled || b.getAttribute('aria-disabled')) return;
   if (+b.dataset.o !== U[vid].ok) { b.className = 'net'; b.setAttribute('aria-disabled', 'true'); const n = $$('.net', $('#list')).length; $('#net').textContent = n > 1 ? 'Тоже нет. Остался один вариант.' : 'Не то, попробуй ещё раз.'; return; }
   const sv = chitay(); if (sv.n > P.n) return pereriv(sv); // в другой вкладке ушли дальше
-  zanyat = true; let gotovo; idet = new Promise(q => gotovo = q); const i = vid; P = { n: i + 1, on: den() }; zapis(); vse(); $('#itogo').focus({ preventScroll: true });
+  zanyat = true; let gotovo; idet = new Promise(q => gotovo = q); const i = vid; P = { n: i + 1, on: den(), nap: P.nap }; zapis(); vse(); $('#itogo').focus({ preventScroll: true });
   const r = plo.getBoundingClientRect();
   if (r.bottom > innerHeight || r.top < 60) { plo.scrollIntoView({ block: r.height < innerHeight - 90 ? 'end' : 'center', behavior: tiho ? 'auto' : 'smooth' }); await new Promise(q => setTimeout(q, tiho ? 0 : 700)); }
   await postavit(i); zanyat = false; gotovo(); if (mozhno() !== bylo) vse();
