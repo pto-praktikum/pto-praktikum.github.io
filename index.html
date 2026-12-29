@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Документы для инженера ПТО. Анна Тагирова</title>
-<meta name="description" content="Шаблоны, чек-листы и короткий урок на каждый день для инженера ПТО. Смотри без регистрации.">
+<title>Как стать инженером ПТО. Анна Тагирова</title>
+<meta name="description" content="Бесплатные шаблоны, план на 30 дней и тест. Гайд и курс Анны Тагировой.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2f6b99">
-<meta property="og:title" content="Документы для инженера ПТО">
-<meta property="og:description" content="Шаблоны, чек-листы и урок на каждый день. Без регистрации.">
+<meta property="og:title" content="Как стать инженером ПТО">
+<meta property="og:description" content="Бесплатные шаблоны, план на 30 дней и тест. Гайд и курс.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pto-praktikum.github.io/">
-<meta property="og:image" content="https://pto-praktikum.github.io/img/og.jpg">
+<meta property="og:image" content="https://pto-praktikum.github.io/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="fonts/montserrat-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
-<a class="skip" href="#dokumenty">К документам</a>
+<a class="skip" href="#besplatno">К бесплатным материалам</a>
 
 <header class="top" id="top">
   <a class="logo" href="#nachalo"><img src="img/kaska.webp" alt="" width="34" height="24"><span>Анна Тагирова</span></a>
-  <nav aria-label="Разделы"><a href="#dokumenty">Документы</a><a href="#urok">Урок дня</a><a href="#kurs">Курс</a><a href="#voprosy">Вопросы</a></nav>
+  <nav aria-label="Разделы"><a href="#besplatno">Бесплатно</a><a href="#test">Тест</a><a href="#platno">Гайд и курс</a><a href="#voprosy">Вопросы</a></nav>
   <a class="btn small" data-tg="Здравствуйте, Анна! Пишу с сайта." href="#voprosy">Написать</a>
 </header>
 
@@ -32,9 +32,9 @@
 <section class="hero" id="nachalo">
   <div class="hero-in">
     <div class="hero-t">
-      <h1>Документы<br>для инженера ПТО</h1>
-      <p>Шаблоны, чек-листы и короткий урок на каждый день. Смотри прямо здесь, без регистрации.</p>
-      <div class="row"><a class="btn" href="#dokumenty">К документам</a><a class="btn line" href="#urok">Урок на сегодня</a></div>
+      <h1>Как стать<br>инженером ПТО</h1>
+      <p>План на 30 дней, шаблоны и тест бери бесплатно и учись сам. Хочешь учиться с Анной, смотри гайд и курс.</p>
+      <div class="row"><a class="btn" href="#besplatno">Бесплатно</a><a class="btn line" href="#platno">Гайд и курс</a></div>
     </div>
     <div class="scena" id="scena">
       <div class="dom" id="dom" role="group" aria-label="Чертёж дома в разрезе. Нажми на узел и узнай, какой документ на него оформляют">
@@ -54,23 +54,20 @@
   </div>
 </section>
 
-<section class="docs" id="dokumenty">
+<section class="docs" id="besplatno">
   <div class="wrap">
-    <div class="head"><h2>Документы</h2>
-      <div class="tabs" id="tabs" role="group" aria-label="Показать"><button aria-pressed="true" data-f="all">Все</button><button aria-pressed="false" data-f="free">Скачать сразу</button><button aria-pressed="false" data-f="ask">По запросу</button><button aria-pressed="false" data-f="video">Видео</button><i></i></div>
-    </div>
+    <h2>Бесплатно</h2>
+    <p class="lead">Материалы, чтобы разобраться самому. Скачиваются сразу.</p>
     <div class="grid" id="grid"></div>
   </div>
   <div class="doroga" aria-hidden="true"><div class="mikser" id="mikser"><img src="img/mikser.webp" alt="" width="1100" height="485" loading="lazy" decoding="async"><i style="left:24.28%"></i><i style="left:38.73%"></i><i style="left:83.32%"></i></div></div>
 </section>
 
-<section class="urok" id="urok">
+<section class="urok" id="test">
   <div class="wrap urok-in">
-    <div class="ur-t">
-      <h2>Урок на каждый день</h2>
-      <p class="lead">Один термин, один вопрос, две минуты. Ответил верно, и кран ставит в дом новую часть. Завтра откроется следующая.</p>
-      <ol class="dni" id="dni"></ol>
-      <article class="list" id="list"></article>
+    <div class="ur-h">
+      <h2>Проверь себя</h2>
+      <p class="lead">Бесплатный тест, 12 вопросов подряд. За каждый верный ответ кран ставит в дом новую часть.</p>
     </div>
     <div class="ploshadka" id="ploshadka" aria-hidden="true">
       <img class="kran" src="img/kran.webp" alt="" width="993" height="1276" loading="lazy" decoding="async">
@@ -79,23 +76,29 @@
       <div class="pechat" id="pechat">Дом сдан</div>
       <div class="zemlya"></div>
     </div>
+    <article class="list" id="list"></article>
   </div>
 </section>
 
-<section class="kurs" id="kurs">
+<section class="platno" id="platno">
   <div class="wrap">
-    <div class="kurs-top">
-      <div>
-        <h2>Курс «Инженер ПТО с нуля»</h2>
-        <p class="lead">В каждом уроке вебинар на два часа, потом практика и консультация в чате. На учебном проекте собираешь свою папку документов.</p>
-        <div class="row"><a class="btn red" data-tg="Здравствуйте, Анна! Расскажите, пожалуйста, про курс «Инженер ПТО с нуля»." href="#voprosy">Спросить про курс</a><button class="btn dark" data-open="programma">Смотреть программу</button></div>
-      </div>
-      <button class="kino" data-video="kurs" aria-label="Смотреть видео о курсе, 30 секунд"><img src="img/kurs-poster.webp?v=2" alt="Кадр из видео о курсе" width="540" height="960" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>30 секунд о курсе</span></button>
+    <h2>Платно: гайд и курс</h2>
+    <p class="lead">Посмотри короткое видео и напиши Анне.</p>
+    <div class="tovary">
+      <article class="tovar">
+        <button class="kino" data-video="gajd" aria-label="Смотреть видео о гайде, 19 секунд"><img src="img/gajd-poster.webp?v=2" alt="Кадр из видео о гайде" width="540" height="960" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>19 секунд</span></button>
+        <div><small>Гайд, PDF, 7 страниц</small><h3>Первый рабочий день инженера ПТО</h3>
+          <p>К кому подойти, что запросить и что проверить, когда только вышел на объект.</p><b class="cena" data-cena="gajd" hidden></b>
+          <div class="row"><a class="btn red" id="kupit" target="_blank" rel="noopener">Купить гайд</a><button class="btn dark" data-open="cheklist">Первые страницы</button></div></div>
+      </article>
+      <article class="tovar">
+        <button class="kino" data-video="kurs" aria-label="Смотреть видео о курсе, 30 секунд"><img src="img/kurs-poster.webp?v=2" alt="Кадр из видео о курсе" width="540" height="960" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>30 секунд</span></button>
+        <div><small>Курс с Анной</small><h3>Инженер ПТО с нуля</h3>
+          <p>В каждом уроке вебинар на два часа, потом практика и консультация в чате. На учебном проекте собираешь свою папку документов.</p><b class="cena" data-cena="kurs" hidden></b>
+          <div class="row"><a class="btn red" data-tg="Здравствуйте, Анна! Хочу на курс «Инженер ПТО с нуля». Подскажите, пожалуйста, цену и когда старт." href="#voprosy">Записаться</a><button class="btn dark" data-open="programma">Программа</button></div></div>
+      </article>
     </div>
-    <h3>Что разбираем</h3>
-    <div class="temy" id="temy"></div>
-    <h3>Что останется у тебя</h3>
-    <dl class="itog" id="itog"></dl>
+    <details class="posle"><summary>Что останется у тебя после курса</summary><dl class="itog" id="itog"></dl></details>
   </div>
 </section>
 
@@ -116,6 +119,6 @@
 </footer>
 
 <dialog id="okno" aria-labelledby="okT"><div class="ok-h"><b id="okT"></b><button id="okX" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ok-b" id="okB" tabindex="0"></div><div class="ok-f" id="okF"></div></dialog>
-<script src="data.js?v=14"></script><script src="programma.js?v=14"></script><script src="app.js?v=14"></script>
+<script src="data.js?v=15"></script><script src="programma.js?v=15"></script><script src="app.js?v=15"></script>
 </body>
 </html>

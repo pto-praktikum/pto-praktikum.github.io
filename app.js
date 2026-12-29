@@ -87,25 +87,19 @@ const listok = { table: `<div class="p-t"><b>Шаг 1. Аудит рынка</b>
   resume: `<div class="p-r"><b>[Фамилия Имя Отчество]</b>Помощник инженера ПТО<u>ЦЕЛЬ</u>Начало карьеры в строительной компании на позиции, связанной с документооборотом и технической документацией.<u>ОБРАЗОВАНИЕ</u>[год окончания], [учебное заведение]<u>ПОВЫШЕНИЕ КВАЛИФИКАЦИИ</u>[год], [название курса]<u>КЛЮЧЕВЫЕ НАВЫКИ</u>Документооборот: знание основных видов исполнительной документации (акты, журналы).<s></s><s style="width:92%"></s><s></s><s style="width:64%"></s></div>` };
 const str = (d, n) => `${d.prefix}${String(n).padStart(2, '0')}.webp`;
 const mini = (d, n) => str(d, n).replace('.webp', '-m.webp');
-const metka = d => d.status === 'free' ? 'Скачать сразу' : d.status === 'paid' ? d.price : 'По запросу';
-const prosba = d => tg(`Здравствуйте, Анна! Хочу получить документ «${d.name}».`);
-const deistvie = d => d.status === 'free' ? `<a class="btn red" href="${d.file}" download>Скачать</a>` : `<a class="btn red" target="_blank" rel="noopener" href="${d.status === 'paid' ? d.pay : prosba(d)}">${d.status === 'paid' ? 'Купить' : 'Попросить у Анны'}</a>`;
+const prosba = d => tg(`Здравствуйте, Анна! Хочу купить: ${d.name}. Подскажите, пожалуйста, цену.`);
+const deistvie = d => d.status === 'free' ? `<a class="btn red" href="${d.file}" download="${d.save}">Скачать</a>` : `<a class="btn red" target="_blank" rel="noopener" href="${d.pay || prosba(d)}">Купить гайд</a>`;
 const grid = $('#grid');
-grid.innerHTML = window.DOKUMENTY.map(d => `<article class="card poyav ${d.status}" data-s="${d.status}">
-  <button class="stol" data-open="${d.id}" aria-label="Открыть: ${d.name}"><span class="metka">${metka(d)}</span>${d.pages > 2 ? `<span class="sheet c"><img src="${mini(d, 3)}" alt="" loading="lazy" decoding="async"></span>` : '<span class="sheet c"></span>'}${d.pages > 1 ? `<span class="sheet b"><img src="${mini(d, 2)}" alt="" loading="lazy" decoding="async"></span>` : '<span class="sheet b"></span>'}<span class="sheet a">${d.cover ? `<img src="${d.cover}" alt="" loading="lazy" decoding="async">` : listok[d.paper]}</span></button>
-  <div class="telo"><h3>${d.name}</h3><p>${d.text}</p><small>${d.kind}</small><div class="row">${deistvie(d)}<button class="btn dark" data-open="${d.id}">Посмотреть</button></div></div></article>`).join('') +
- `<article class="card poyav" data-s="video"><button class="stol vid" data-video="aosr" aria-label="Смотреть видео про АОСР"><img src="img/aosr-poster.webp?v=2" alt="" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="telo"><h3>Как заполнять АОСР: видео из урока</h3><p>Титул, подписанты, ссылка на приказ и подсказка, которая уже есть в самом акте.</p><small>Видео, 1 минута</small><div class="row"><button class="btn red" data-video="aosr">Смотреть</button></div></div></article>`;
-const tabs = $('#tabs');
-const podvin = () => { const b = $('[aria-pressed=true]', tabs); tabs.style.setProperty('--l', b.offsetLeft + 'px'); tabs.style.setProperty('--w', b.offsetWidth + 'px'); };
-tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return;
-  $$('button', tabs).forEach(x => x.setAttribute('aria-pressed', x === b)); podvin();
-  const f = b.dataset.f; $$('.card', grid).forEach(c => { c.hidden = !(f === 'all' || c.dataset.s === f || (f === 'ask' && c.dataset.s === 'paid')); c.classList.add('vid1');
-    if (!c.hidden && !tiho) c.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.22,1,.36,1)' }); }); };
-document.fonts.ready.then(podvin); addEventListener('resize', podvin);
+grid.innerHTML = window.DOKUMENTY.filter(d => d.status === 'free').map(d => `<article class="card poyav${d.big ? ' big' : ''}">
+  <button class="stol" data-open="${d.id}" aria-label="Открыть: ${d.name}"><span class="metka">${d.kind}</span>${d.pages > 2 ? `<span class="sheet c"><img src="${mini(d, 3)}" alt="" loading="lazy" decoding="async"></span>` : '<span class="sheet c"></span>'}${d.pages > 1 ? `<span class="sheet b"><img src="${mini(d, 2)}" alt="" loading="lazy" decoding="async"></span>` : '<span class="sheet b"></span>'}<span class="sheet a">${d.cover ? `<img src="${d.cover}" alt="" loading="lazy" decoding="async">` : listok[d.paper]}</span></button>
+  <div class="telo"><h3>${d.name}</h3><p>${d.text}</p><div class="row">${deistvie(d)}<button class="btn dark" data-open="${d.id}">Посмотреть</button></div></div></article>`).join('') +
+ `<article class="card poyav vidk"><button class="stol vid" data-video="aosr" aria-label="Смотреть видео про АОСР"><img src="img/aosr-poster.webp?v=2" alt="" loading="lazy" decoding="async"><b class="metka">Видео, 1 минута</b><span><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></button><div class="telo"><h3>Как заполнять АОСР: видео из урока</h3><p>Титул, подписанты, ссылка на приказ и подсказка, которая уже есть в самом акте.</p><div class="row"><button class="btn red" data-video="aosr">Смотреть</button></div></div></article>`;
+const gajd = window.DOKUMENTY.find(d => d.id === 'cheklist'); $('#kupit').href = gajd.pay || prosba(gajd);
+[['gajd', gajd.price], ['kurs', S.cenaKursa]].forEach(([k, c]) => { const e = $(`[data-cena=${k}]`); e.textContent = c || ''; e.hidden = !c; });
 
 /* ---------- Окно просмотра ---------- */
 const okno = $('#okno'), okB = $('#okB'), okF = $('#okF');
-const video = { kurs: 'Курс «Инженер ПТО с нуля»', aosr: 'Как заполнять АОСР' };
+const video = { kurs: 'Курс «Инженер ПТО с нуля»', aosr: 'Как заполнять АОСР', gajd: 'Гайд «Первый рабочий день инженера ПТО»' };
 function otkroy(zag, telo, niz, v) { $('#okT').textContent = zag; okB.innerHTML = telo; okF.innerHTML = niz; okB.classList.toggle('v', !!v); document.body.style.overflow = 'hidden'; if (!okno.open) okno.showModal(); okB.scrollTop = 0; }
 document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]'), v = e.target.closest('[data-video]');
@@ -114,7 +108,7 @@ document.addEventListener('click', e => {
 });
 function dok(d) {
     const st = d.pages ? Array.from({ length: d.pages }, (_, i) => `<img src="${str(d, i + 1)}" alt="Страница ${i + 1}" width="900" height="1272" ${i > 1 ? 'loading="lazy" decoding="async"' : ''}>`).join('') : `<div class="sheet bol">${listok[d.paper]}</div>`;
-    otkroy(d.name, st + (d.status === 'free' ? '' : `<div class="dalee">${d.total ? `Это первые страницы. Всего в документе ${d.total}.` : 'Так выглядит начало файла.'}</div>`), deistvie(d) + `<button class="btn dark" data-link="${d.id}">Ссылка на документ</button>`);
+    otkroy(d.name, st + (d.total ? `<div class="dalee">Это первые страницы. Всего в документе ${d.total}.</div>` : d.paper ? '<div class="dalee">Так выглядит начало файла.</div>' : ''), deistvie(d) + `<button class="btn dark" data-link="${d.id}">Ссылка на документ</button>`);
 }
 $('#okX').onclick = () => okno.close();
 const poHash = () => { const h = location.hash, d = window.DOKUMENTY.find(x => '#' + x.id === h), k = Object.keys(video).find(x => '#video-' + x === h);
@@ -127,74 +121,65 @@ okno.onclose = () => { okB.innerHTML = ''; document.body.style.overflow = ''; if
 
 poHash();
 
-/* ---------- Урок на каждый день ----------
-   Без учётных записей: браузер хранит, какие уроки пройдены и в какой день.
-   Новый урок открывается на следующий календарный день после предыдущего. */
-const U = window.UROKI, KL = 'pto-uroki-1';
-const den = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const chitay = () => { let p = {}; try { p = JSON.parse(localStorage.getItem(KL)) || {}; } catch {} return { n: clamp(p.n | 0, 0, U.length), on: typeof p.on === 'string' ? p.on : '', nap: p.nap ? 1 : 0 }; };
-let P = chitay();
-const zapis = () => { try { localStorage.setItem(KL, JSON.stringify(P)); } catch {} };
-const mozhno = () => P.n < U.length && P.on !== den();
-let vid = mozhno() ? P.n : Math.max(0, P.n - 1), zanyat = false, idet = Promise.resolve();
+/* ---------- Тест за один заход ----------
+   O: по каждому вопросу null (не отвечал), 1 (верно), 0 (ошибка). Хранится в браузере. */
+const U = window.UROKI, KL = 'pto-test-1';
+const chitay = () => { let o; try { o = JSON.parse(localStorage.getItem(KL)); } catch {} return U.map((_, i) => o && (o[i] === 0 || o[i] === 1) ? o[i] : null); };
+let O = chitay(), tek = O.indexOf(null), vybor = null, ochered = Promise.resolve(), zhdut = 0;
+const zapis = () => { try { localStorage.setItem(KL, JSON.stringify(O)); } catch {} }, sdan = () => O.every(x => x === 1);
 const stroy = $('#stroy'), tel = $('#telezhka'), plo = $('#ploshadka');
 const kusok = i => { const d = document.createElement('div'); d.className = 'kus'; const K = U[i].k, pt = (x, y) => `${(x / 12.96).toFixed(3)}% ${(y / 19.44).toFixed(3)}%`, a = [], o = pt(K[0][0], K[0][1]);
   K.forEach(([x, y, w, h]) => a.push(pt(x, y), pt(x + w, y), pt(x + w, y + h), pt(x, y + h), pt(x, y), o)); d.style.clipPath = `polygon(${a.join(',')})`; return d; };
-for (let i = 0; i < P.n; i++) stroy.append(kusok(i));
-$('#pechat').classList.toggle('on', P.n >= U.length);
+O.forEach((x, i) => x === 1 && stroy.append(kusok(i)));
+$('#pechat').classList.toggle('on', sdan());
 const ed = () => plo.clientWidth / 993, kryuk = { x: 330, t: 26 };
 const stav = () => { tel.style.left = kryuk.x / 9.93 + '%'; tel.style.setProperty('--t', kryuk.t * ed() + 'px'); };
 stav(); addEventListener('resize', stav);
 const plavno = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 const hod = (ms, f) => new Promise(r => { if (tiho) { f(1); return r(); } const a = performance.now(); const k = t => { const p = clamp((t - a) / ms, 0, 1); f(plavno(p)); p < 1 ? requestAnimationFrame(k) : r(); }; requestAnimationFrame(k); });
 async function postavit(i) {
+  if (zhdut > 2) return stroy.append(kusok(i)); // отвечают быстрее крана: деталь встаёт сразу
   const K = U[i].k, x0 = Math.min(...K.map(r => r[0])), x1 = Math.max(...K.map(r => r[0] + r[2])), y0 = Math.min(...K.map(r => r[1]));
   const cx = 40 + (x0 + x1) / 2 / 1296 * 556, verh = 442 + y0 / 1944 * 834, nul = 171 + 174, T0 = 26, d = kusok(i);
   const niz = verh - nul, a = kryuk.x; // на сколько выпустить трос, чтобы деталь встала на место
-  await hod(700, p => { kryuk.x = a + (cx - a) * p; stav(); });
+  await hod(450, p => { kryuk.x = a + (cx - a) * p; stav(); });
   stroy.append(d); d.animate && !tiho && d.animate([{ opacity: 0 }, { opacity: 1 }], 350);
-  await hod(1100 + Math.max(0, niz) * 1.1, p => { kryuk.t = T0 + (niz - T0) * p; d.style.transform = `translateY(${(kryuk.t - niz) * ed()}px)`; stav(); });
+  await hod(700 + Math.max(0, niz) * .6, p => { kryuk.t = T0 + (niz - T0) * p; d.style.transform = `translateY(${(kryuk.t - niz) * ed()}px)`; stav(); });
   d.style.transform = '';
-  await hod(900, p => { kryuk.t = niz + (T0 - niz) * p; stav(); });
-  if (P.n >= U.length) $('#pechat').classList.add('on');
+  await hod(500, p => { kryuk.t = niz + (T0 - niz) * p; stav(); });
 }
-const ostalos = () => { const n = new Date(), z = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1), m = Math.ceil((z - n) / 60000); return m >= 60 ? `${Math.floor(m / 60)}\u00a0ч\u00a0${m % 60}\u00a0мин` : `${m}\u00a0мин`; };
-function dni() {
-  $('#dni').innerHTML = U.map((u, i) => { const est = i < P.n, seg = i === P.n && mozhno();
-    return `<li>${est || seg ? `<button class="${est ? 'est' : 'seg'}" data-d="${i}" ${i === vid ? 'aria-current="true"' : ''} aria-label="День ${i + 1}: ${u.term}">${i + 1}</button>` : `<span aria-label="День ${i + 1}, ещё закрыт">${i + 1}</span>`}</li>`; }).join('');
+const list = $('#list');
+function test(fokus) {
+  const polosa = `<ol class="hod" aria-hidden="true">${O.map((x, i) => `<li class="${x === 1 ? 'da' : x === 0 ? 'net' : i === tek ? 'seg' : ''}"></li>`).join('')}</ol>`;
+  if (tek < 0) {
+    const n = O.filter(Boolean).length, net = U.length - n;
+    list.innerHTML = polosa + `<h3 tabindex="-1">${n} из ${U.length}</h3><p class="tx">${net ? 'Дом почти готов. Ответь ещё раз там, где не вышло, и кран поставит недостающие части.' : 'Дом сдан, основные документы ты знаешь.'}</p>
+      <div class="row">${net ? '<button class="btn red" data-t="oshibki">Исправить ошибки</button>' : '<a class="btn red" href="#platno">Дальше: гайд и курс</a>'}<button class="btn dark" data-t="zanovo">Пройти заново</button></div>`;
+  } else {
+    const u = U[tek], est = vybor !== null, da = vybor === u.ok;
+    list.innerHTML = polosa + `<p class="nm">Вопрос ${tek + 1} из ${U.length}</p><h3 tabindex="-1">${u.q}</h3><div class="otv">${u.a.map((t, i) => `<button data-o="${i}" ${est ? 'disabled' : ''} class="${est ? i === u.ok ? 'da' : i === vybor ? 'net' : '' : ''}">${t}</button>`).join('')}</div>` +
+      (est ? `<div class="itogo" id="itogo" tabindex="-1"><b>${da ? 'Верно.' : 'Нет, правильный ответ выделен.'}</b> ${u.name}${/^[А-Я]{2}/.test(u.term) ? ` (${u.term})` : ''}. ${u.text}</div><button class="btn red dalshe" data-t="dalshe">${O.includes(null) ? 'Дальше' : 'Результат'}</button>` : '');
+  }
+  if (fokus) $(vybor !== null ? '#itogo' : 'h3', list).focus({ preventScroll: true });
 }
-function urok() {
-  const u = U[vid], est = vid < P.n, posl = vid === P.n - 1;
-  $('#list').innerHTML = `<h3 tabindex="-1">${u.term}</h3><p class="nm">${u.name}</p><p class="tx">${u.text}</p><p class="q">${u.q}</p><div class="otv">${u.a.map((t, i) => `<button data-o="${i}" ${est ? 'disabled' : ''} class="${est && i === u.ok ? 'da' : ''}">${t}</button>`).join('')}</div><p class="net-t" id="net" role="status"></p>` +
-    (est ? `<p class="itogo" id="itogo" tabindex="-1">${P.n >= U.length ? 'Дом сдан. Все термины пройдены, можно повторить любой день.' : !posl ? `Уже на месте: ${u.part.toLowerCase()}.` : mozhno() ? `Готово: ${u.part.toLowerCase()}. Следующий урок открыт.` : `Готово: ${u.part.toLowerCase()}. Следующий урок через <span id="cherez">${ostalos()}</span>.`}</p>` : '') +
-    (est && posl && P.n < U.length && !mozhno() ? `<a class="${P.nap ? 'demo nap2' : 'btn dark napomni'}" data-nap href="${kalendar()}" ${/^http/.test(kalendar()) ? 'target="_blank" rel="noopener"' : ''}>${P.nap ? 'Поставить напоминание ещё раз' : 'Напоминать каждый день'}</a>` : '') +
-    (P.n >= U.length && posl ? `<a class="btn red napomni" href="#kurs">Дальше: курс «Инженер ПТО с нуля»</a>` : '') +
-    (S.demo && est && posl ? `<button class="demo" id="demo">${P.n >= U.length ? 'Демо: начать сначала' : 'Демо: показать следующий день'}</button>` : '');
-}
-let bylo; const kalendar = () => { const d = new Date(Date.now() + 864e5), z = n => String(n).padStart(2, '0'), dn = `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}`, sk = U.length - P.n, url = location.href.split('#')[0] + '#urok', t = 'Урок по ПТО: 2 минуты';
-  if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) return 'files/urok-kazhdyj-den.ics';
-  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t)}&dates=${dn}T100000/${dn}T100500&recur=${encodeURIComponent(`RRULE:FREQ=DAILY;COUNT=${sk}`)}&details=${encodeURIComponent(url)}`; };
-const vse = () => { bylo = mozhno(); dni(); urok(); }; vse();
-const pereriv = p => { P = p; $$('.kus', stroy).forEach(k => k.remove()); for (let i = 0; i < P.n; i++) stroy.append(kusok(i)); $('#pechat').classList.toggle('on', P.n >= U.length); vid = mozhno() ? P.n : Math.max(0, P.n - 1); vse(); };
-addEventListener('storage', e => { if (e.key === KL && !zanyat) pereriv(chitay()); });
-$('#dni').onclick = e => { const b = e.target.closest('button'); if (b) { vid = +b.dataset.d; vse(); $(`#dni [data-d="${vid}"]`).focus({ preventScroll: true }); } };
-$('#list').onclick = async e => {
-  if (e.target.closest('[data-nap]')) { P.nap = 1; zapis(); return; }
-  if (e.target.id === 'demo') { e.target.textContent = zanyat ? 'Кран ставит деталь…' : e.target.textContent; await idet; if (P.n >= U.length) { P = { n: 0, on: '' }; $$('.kus', stroy).forEach(k => k.remove()); $('#pechat').classList.remove('on'); } else P.on = ''; zapis(); vid = Math.min(P.n, U.length - 1); vse(); $('#list h3').focus({ preventScroll: true }); if ($('#list').getBoundingClientRect().top < 80) $('#dni').scrollIntoView({ block: 'start', behavior: tiho ? 'auto' : 'smooth' }); return; }
-  const b = e.target.closest('[data-o]'); if (zanyat || !b || b.disabled || b.getAttribute('aria-disabled')) return;
-  if (+b.dataset.o !== U[vid].ok) { b.className = 'net'; b.setAttribute('aria-disabled', 'true'); const n = $$('.net', $('#list')).length; $('#net').textContent = n > 1 ? 'Тоже нет. Остался один вариант.' : 'Не то, попробуй ещё раз.'; return; }
-  const sv = chitay(); if (sv.n > P.n) return pereriv(sv); // в другой вкладке ушли дальше
-  zanyat = true; let gotovo; idet = new Promise(q => gotovo = q); const i = vid; P = { n: i + 1, on: den(), nap: P.nap }; zapis(); vse(); $('#itogo').focus({ preventScroll: true });
-  const r = plo.getBoundingClientRect();
-  if (r.bottom > innerHeight || r.top < 60) { plo.scrollIntoView({ block: r.height < innerHeight - 90 ? 'end' : 'center', behavior: tiho ? 'auto' : 'smooth' }); await new Promise(q => setTimeout(q, tiho ? 0 : 700)); }
-  await postavit(i); zanyat = false; gotovo(); if (mozhno() !== bylo) vse();
+test();
+let otlozh = null; const stavit = () => { if (otlozh === null) return; const i = otlozh; otlozh = null; zhdut++; ochered = ochered.then(() => postavit(i)).then(() => { zhdut--; $('#pechat').classList.toggle('on', sdan()); }); };
+list.onclick = e => {
+  const o = e.target.closest('[data-o]'), t = e.target.closest('[data-t]');
+  if (o && vybor === null) {
+    vybor = +o.dataset.o; const i = tek; O[i] = vybor === U[i].ok ? 1 : 0; zapis(); test(1);
+    if (O[i]) otlozh = i; if (plo.getBoundingClientRect().bottom > innerHeight * .35) stavit(); // на телефоне крана не видно: поставит, когда нажмут «Дальше»
+    const d = $('.dalshe', list), r = d.getBoundingClientRect(); if (r.bottom > innerHeight - 12) scrollBy({ top: r.bottom - innerHeight + 20, behavior: tiho ? 'auto' : 'smooth' });
+  } else if (t) {
+    const k = t.dataset.t; stavit(); vybor = null;
+    if (k === 'zanovo') { O = U.map(() => null); ochered = ochered.then(() => { $$('.kus', stroy).forEach(x => x.remove()); $('#pechat').classList.remove('on'); }); }
+    if (k === 'oshibki') O = O.map(x => x || null);
+    zapis(); vybor = null; tek = O.indexOf(null); test(1);
+    const v = (innerWidth <= 1000 ? plo : list).getBoundingClientRect().top; if (v < 70) scrollBy({ top: v - 84, behavior: tiho ? 'auto' : 'smooth' });
+  }
 };
-const chasy = () => { if (document.hidden || zanyat) return; if (mozhno() !== bylo) return vse(); const c = $('#cherez'); if (c) c.textContent = ostalos(); };
-setInterval(chasy, 20000);
-document.addEventListener('visibilitychange', chasy);
 
 /* ---------- Курс и вопросы ---------- */
-$('#temy').innerHTML = window.PROGRAMMA.map(p => `<details name="temy"><summary>${p.t}</summary><div class="in">${p.h}</div></details>`).join('');
 $('#itog').innerHTML = window.ITOG.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 $('#faq').innerHTML = window.VOPROSY.map(([a, b]) => `<details><summary>${a}</summary><p>${b}</p></details>`).join('');
 
