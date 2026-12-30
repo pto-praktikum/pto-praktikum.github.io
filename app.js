@@ -123,7 +123,7 @@ poHash();
 
 /* ---------- Тест за один заход ----------
    O: по каждому вопросу null (не отвечал), 1 (верно), 0 (ошибка). Хранится в браузере. */
-const U = window.UROKI, KL = 'pto-test-1';
+const U = window.UROKI, KL = 'pto-test-2';
 const chitay = () => { let o; try { o = JSON.parse(localStorage.getItem(KL)); } catch {} return U.map((_, i) => o && (o[i] === 0 || o[i] === 1) ? o[i] : null); };
 let O = chitay(), tek = O.indexOf(null), vybor = null, ochered = Promise.resolve(), zhdut = 0;
 const zapis = () => { try { localStorage.setItem(KL, JSON.stringify(O)); } catch {} }, sdan = () => O.every(x => x === 1);
