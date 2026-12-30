@@ -29,6 +29,7 @@ p{text-wrap:pretty}
 
 .top{position:fixed;z-index:40;inset:14px 0 auto;width:min(1240px,100% - 28px);margin-inline:auto;display:flex;align-items:center;gap:28px;padding:8px 8px 8px 18px;border-radius:18px;background:#fff;box-shadow:0 6px 24px #1b3a5426}
 .logo{min-height:44px;display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.logo span{line-height:1.15}.logo small{display:block;font-size:12px;font-weight:600;letter-spacing:0;color:#5a6470}
 .top nav{display:flex;gap:26px;margin-left:auto}
 .top nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px;font-weight:600;padding:10px 0}
 .top nav a[aria-current]{color:var(--kr)}
@@ -195,7 +196,7 @@ dialog::backdrop{background:#14202cb8}
  .dom.gotov .luch,.dom.start .luch{opacity:0}
  .tochka[aria-pressed=true]:before{scale:1.35}
  .bir{left:50%;top:calc(100% + 14px);width:min(100vw - 40px,360px);max-width:none;margin-left:calc(min(100vw - 40px,360px)/-2);min-height:88px;box-shadow:none}
- .hero .row{gap:10px;margin-top:24px}.hero .row .btn{flex:1 1 0;padding-inline:8px;font-size:15px}
+ .hero .row{gap:10px;margin-top:24px}.hero .row .btn{flex:1 1 0;padding-inline:8px;font-size:15px}.hero .row button.btn{flex:1 1 100%}
  .docs,.urok,.platno{padding-top:80px}.platno{padding-bottom:80px}
  .doroga{height:180px}.mikser{width:280px}
  .list{padding:24px 20px}
